@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>novamart e-commerce portal</title>
+    <style>
+        /* css for attractive and responsive design */
+        body { font-family: 'segoe ui', tahoma, geneva, verdana, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; }
+        header { background-color: #007bff; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .logo { font-size: 1.8em; font-weight: bold; color: #fff; }
+        nav a { color: white; text-decoration: none; margin: 0 12px; padding: 8px 15px; border-radius: 4px; transition: background-color 0.3s; }
+        nav a:hover { background-color: #0056b3; }
+        main { padding: 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 20px 0; }
+        .product-card { background-color: white; border: 1px solid #ddd; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .product-card img { max-width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+        .form-container, .user-section { max-width: 500px; margin: 40px auto; padding: 30px; background-color: white; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .form-container input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .form-container button { background-color: #28a745; color: white; padding: 12px 15px; border: none; border-radius: 6px; cursor: pointer; font-size: 1em; width: 100%; transition: background-color 0.3s; }
+        .form-container button:hover { background-color: #218838; }
+        .tab-menu { display: flex; justify-content: center; margin-bottom: 20px; }
+        .tab-menu button { background-color: #e9ecef; border: none; padding: 10px 20px; margin: 0 5px; cursor: pointer; border-radius: 5px; transition: background-color 0.3s; }
+        .tab-menu button.active { background-color: #007bff; color: white; }
+        .data-list { list-style: none; padding: 0; }
+        .data-list li { background-color: #f8f9fa; margin-bottom: 10px; padding: 15px; border-radius: 5px; border-left: 5px solid #007bff; }
+        footer { background-color: #333; color: white; text-align: center; padding: 15px; margin-top: 40px; }
+        @media (max-width: 600px) { /* Corrected media query syntax */
+            header { flex-direction: column; align-items: flex-start; }
+            nav a { margin: 5px 5px; padding: 5px 10px; display: inline-block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">novamart 🛍</div>
+        <nav>
+            <a href="#" onclick="showSection('home')">home</a>
+            <a href="#" onclick="showSection('products')">product items</a>
+            <a href="#" onclick="showSection('contact')">contact us</a>
+            <a href="#" onclick="showSection('about')">about us</a>
+            <a href="#" onclick="showSection('dashboard')">my account</a>
+            <a href="#" onclick="showForm('login')">login / register</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section id="home" class="content-section" style="text-align: center; padding: 50px; background-color: #d1e7ff;">
+            <h1>welcome to novamart!</h1>
+            <p>discover our curated collection of high-quality goods.</p>
+            <p style="margin-top: 20px;">
+                <img src="https://images.unsplash.com/photo-1520004439007-df0339d3c509?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="E-commerce Banner" style="max-width: 100%; height: auto; border-radius: 8px;">
+            </p>
+        </section>
+
+        <div class="form-container" id="loginForm" style="display: none;">
+            <h2>user login</h2>
+            <form id="login">
+                <input type="email" id="loginEmail" placeholder="email" required>
+                <input type="password" id="loginPassword" placeholder="password" required>
+                <p id="loginMessage" style="color: red; text-align: center;"></p>
+                <button type="submit">login</button>
+                <p style="text-align: center; margin-top: 10px;">new user? <a href="#" onclick="showForm('register')">register here</a></p>
+            </form>
+        </div>
+
+        <div class="form-container" id="registerForm" style="display: none;">
+            <h2>new user registration</h2>
+            <form id="registration">
+                <input type="text" id="regName" placeholder="full name" required>
+                <input type="email" id="regEmail" placeholder="email" required>
+                <input type="password" id="regPassword" placeholder="password (min 6 chars)" required minlength="6">
+                <input type="password" id="regConfirmPassword" placeholder="confirm password" required>
+                <p id="registerMessage" style="color: red; text-align: center;"></p>
+                <button type="submit">register</button>
+            </form>
+        </div>
+
+        <section id="products" class="content-section" style="display: none;">
+            <h2 style="text-align: center;">featured products 🎁</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e749a5b67a?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Wireless Earbuds">
+                    <h3>wireless earbuds</h3>
+                    <p>$49.99</p>
+                    <button>add to cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1593340578836-3914995f9c46?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Laptop Stand">
+                    <h3>ergonomic laptop stand</h3>
+                    <p>$29.99</p>
+                    <button>add to cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605371694939-2d10f8ed465d?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Smart Mug">
+                    <h3>temperature control mug</h3>
+                    <p>$75.00</p>
+                    <button>add to cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="user-section content-section" style="display: none;">
+            <h2>my account dashboard</h2>
+            <div class="tab-menu">
+                <button class="active" onclick="showTab('orders', this)">orders list 📜</button>
+                <button onclick="showTab('wishlist', this)">wishlist ❤</button>
+                <button onclick="showTab('reviews', this)">comments & reviews ⭐</button>
+                <button onclick="showTab('customerCare', this)">customer care 🆘</button>
+            </div>
+
+            <div id="orders" class="tab-content">
+                <h3>your recent orders</h3>
+                <ul class="data-list">
+                    <li>*order #9876: total $150.00 - status: **shipped* (date: oct 20, 2025)</li>
+                    <li>*order #5432: total $45.99 - status: **delivered* (date: sep 1, 2025)</li>
+                </ul>
+            </div>
+
+            <div id="wishlist" class="tab-content" style="display: none;">
+                <h3>your wishlist items</h3>
+                <ul class="data-list">
+                    <li>premium noise-cancelling headphones - *$199.00*</li>
+                    <li>professional camera drone - *$450.00*</li>
+                </ul>
+            </div>
+
+            <div id="reviews" class="tab-content" style="display: none;">
+                <h3>your product reviews</h3>
+                <ul class="data-list">
+                    <li>*product x: "great sound quality!" - **5 stars*</li>
+                    <li>*product y: "very sturdy and adjustable." - **4 stars*</li>
+                </ul>
+            </div>
+            
+            <div id="customerCare" class="tab-content" style="display: none;">
+                <h3>customer care & reporting</h3>
+                <p>for immediate assistance, please call: *(123) 456-7890*</p>
+                <p>email support: <a href="mailto:support@novamart.com">support@novamart.com</a></p> <p>use the form below to report an issue (e.g., incorrect item, website bug).</p>
+                <textarea style="width: 100%; height: 100px; padding: 10px; border-radius: 5px;" placeholder="describe your issue or report here..."></textarea>
+                <button style="margin-top: 10px; background-color: #dc3545;">submit report</button>
+            </div>
+        </section>
+
+        <section id="about" class="content-section" style="display: none; padding: 40px; text-align: center;">
+            <h2>about novamart</h2>
+            <p>founded in 2025, novamart is committed to bringing you the best products with fast, reliable shipping and top-notch customer support.</p>
+        </section>
+
+        <section id="contact" class="content-section" style="display: none; padding: 40px; text-align: center; background-color: #e9ecef;">
+            <h2>contact us 📞</h2>
+            <p>we are available 24/7 to assist you. find us at:</p>
+            <p>email: *info@novamart.com* | phone: *+91 999 888 7770*</p> </section>
+
+    </main>
+
+    <footer>
+        &copy; 2025 novamart. all rights reserved.
+    </footer>
+
+    <script>
+        // --- navigation and section switching ---
+        const sections = document.querySelectorAll('.content-section'); /* Corrected to querySelectorAll */
+        const forms = document.querySelectorAll('.form-container');   /* Corrected to querySelectorAll */
+
+        function hideAll() { /* Corrected to hideAll */
+            sections.forEach(sec => sec.style.display = 'none');
+            forms.forEach(form => form.style.display = 'none');
+        }
+
+        function showSection(id) { /* Corrected to showSection */
+            hideAll();
+            const section = document.getElementById(id);
+            if (section) {
+                section.style.display = 'block';
+            }
+        }
+
+        function showForm(formType) { /* Corrected to showForm */
+            hideAll();
+            const formId = formType === 'login' ? 'loginForm' : 'registerForm'; /* Corrected case to loginForm/registerForm */
+            document.getElementById(formId).style.display = 'block';
+        }
+
+        function showTab(tabId, button) { /* Corrected to showTab */
+            // hide all tab content
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none'); /* Corrected to querySelectorAll */
+            // show the selected tab content
+            document.getElementById(tabId).style.display = 'block';
+            
+            // update active button state
+            document.querySelectorAll('.tab-menu button').forEach(btn => btn.classList.remove('active')); /* Corrected to querySelectorAll */
+            button.classList.add('active');
+        }
+
+        // initialize by showing the home page
+        window.onload = () => {
+            showSection('home');
+            showTab('orders', document.querySelector('.tab-menu button')); // default to orders tab /* Corrected to querySelector */
+        };
+
+        // --- client-side form validation ---
+
+        // 1. handle registration form submission
+        document.getElementById('registration').addEventListener('submit', function(event) { /* Corrected to addEventListener */
+            event.preventDefault(); 
+            
+            const name = document.getElementById('regName').value; /* Corrected case to regName */
+            const email = document.getElementById('regEmail').value; /* Corrected case to regEmail */
+            const password = document.getElementById('regPassword').value; /* Corrected case to regPassword */
+            const confirmPassword = document.getElementById('regConfirmPassword').value; /* Corrected case to regConfirmPassword */
+            const messageElement = document.getElementById('registerMessage'); /* Corrected case to registerMessage */
+
+            messageElement.textContent = ''; 
+
+            if (!name || !email || !password || !confirmPassword) {
+                messageElement.textContent = 'error: all fields are required.';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                messageElement.textContent = 'error: passwords do not match.';
+                return;
+            }
+
+            if (password.length < 6) {
+                messageElement.textContent = 'error: password must be at least 6 characters long.';
+                return;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; /* Corrected email regex */
+            if (!emailRegex.test(email)) {
+                messageElement.textContent = 'error: please enter a valid email address.';
+                return;
+            }
+
+            // success (in a real app, this sends data to the backend api)
+            messageElement.style.color = 'green';
+            messageElement.textContent = 'registration successful! proceeding to server registration...';
+            document.getElementById('registration').reset();
+        });
+
+
+        // 2. handle login form submission
+        document.getElementById('login').addEventListener('submit', function(event) { /* Corrected to addEventListener */
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value; /* Corrected case to loginEmail */
+            const password = document.getElementById('loginPassword').value; /* Corrected case to loginPassword */
+            const messageElement = document.getElementById('loginMessage'); /* Corrected case to loginMessage */
+            
+            messageElement.textContent = ''; 
+
+            // simulating successful login logic (this would connect to the backend api)
+            if (email && password) {
+                 messageElement.style.color = 'green';
+                 messageElement.textContent = 'login successful! redirecting to dashboard...';
+                 document.getElementById('login').reset();
+                 setTimeout(() => showSection('dashboard'), 1500); /* Corrected setTimeout and showSection */
+            } else {
+                messageElement.style.color = 'red';
+                messageElement.textContent = 'login failed. invalid email or password.';
+            }
+        });
+    </script>
+</body>
+</html>
